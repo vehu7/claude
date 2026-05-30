@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folder Saúde Preventiva</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: #e0e0e0;
+    padding: 30px 20px;
+  }
+
+  .scale-wrapper {
+    width: 900px;
+    transform-origin: top left;
+  }
+  @media screen and (max-width: 960px) {
+    .scale-wrapper { transform: scale(0.72); transform-origin: top left; margin-bottom: -230px; }
+  }
+  @media screen and (max-width: 700px) {
+    .scale-wrapper { transform: scale(0.52); transform-origin: top left; margin-bottom: -430px; }
+  }
+  @media screen and (max-width: 520px) {
+    .scale-wrapper { transform: scale(0.38); transform-origin: top left; margin-bottom: -560px; }
+  }
+
+  h2.section-label {
+    text-align: center; font-size: 13px; color: #666;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+  }
+
+  /* === FRENTE DO FOLDER === */
+  .folder {
+    width: 900px;
+    margin: 0 auto 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* CAPA */
+  .capa {
+    background: linear-gradient(160deg, #1a6b3c 0%, #0d4a28 60%, #093318 100%);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    min-height: 380px;
+  }
+  .capa::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; background: rgba(255,255,255,0.05); border-radius: 50%;
+  }
+  .capa::after {
+    content: ''; position: absolute; bottom: -40px; left: -40px;
+    width: 150px; height: 150px; background: rgba(255,255,255,0.04); border-radius: 50%;
+  }
+  .capa-logo {
+    display: block; max-height: 52px; max-width: 190px;
+    object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.35));
+    margin-bottom: 10px;
+  }
+  .capa-badge {
+    display: inline-block; background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9); font-size: 9px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px;
+    border-radius: 10px; border: 1px solid rgba(255,255,255,0.25); width: fit-content;
+  }
+  .capa-title { position: relative; z-index: 1; margin: 14px 0; }
+  .capa-title .emoji-big { font-size: 44px; display: block; margin-bottom: 8px; }
+  .capa-title h1 { color: white; font-size: 26px; font-weight: 900; line-height: 1.15; }
+  .capa-title h1 span { color: #ffe066; }
+  .capa-title p { color: rgba(255,255,255,0.8); font-size: 11px; margin-top: 8px; line-height: 1.5; }
+  .capa-footer { position: relative; z-index: 1; }
+  .capa-footer strong { color: #ffe066; font-size: 12px; display: block; }
+
+  /* COLUNA MEIO FRENTE */
+  .meio { background: white; padding: 24px 22px; border-left: 1px solid #eee; border-right: 1px solid #eee; }
+  .meio-tag {
+    display: inline-block; font-size: 9px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .meio-tag.rosa { background: #fce4ec; color: #880e4f; }
+  .meio h2 { font-size: 17px; font-weight: 900; color: #1a1a1a; margin-bottom: 6px; line-height: 1.2; }
+  .meio .subtitulo { font-size: 11px; color: #666; margin-bottom: 14px; line-height: 1.4; }
+  .meio-bloco { background: #f8f8f8; border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .meio-bloco h3 { font-size: 12px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .meio-bloco h3.rosa { color: #c2185b; }
+  .meio-bloco h3.lilas { color: #880e4f; }
+  .meio-bloco ul { list-style: none; }
+  .meio-bloco ul li {
+    font-size: 10.5px; color: #444; padding: 2px 0; padding-left: 14px;
+    position: relative; line-height: 1.4;
+  }
+  .meio-bloco ul li::before { content: '•'; position: absolute; left: 0; font-size: 12px; }
+  .meio-bloco.rosa ul li::before { color: #e91e8c; }
+  .meio-bloco.lilas ul li::before { color: #880e4f; }
+
+  /* COLUNA ESQUERDA FRENTE */
+  .dentro { background: #fafafa; padding: 24px 22px; }
+  .dentro-tag {
+    display: inline-block; font-size: 9px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase; padding: 3px 10px;
+    border-radius: 8px; margin-bottom: 10px; background: #e8f5e9; color: #1b5e20;
+  }
+  .dentro h2 { font-size: 17px; font-weight: 900; color: #1a1a1a; margin-bottom: 6px; line-height: 1.2; }
+  .dentro .subtitulo { font-size: 11px; color: #666; margin-bottom: 14px; line-height: 1.4; }
+  .dentro-bloco {
+    background: white; border-radius: 10px; padding: 12px 14px;
+    margin-bottom: 10px; border: 1px solid #e0e0e0;
+  }
+  .dentro-bloco h3 { font-size: 12px; font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .dentro-bloco h3.verde { color: #2e7d32; }
+  .dentro-bloco h3.roxo { color: #4527a0; }
+  .dentro-bloco ul { list-style: none; }
+  .dentro-bloco ul li {
+    font-size: 10.5px; color: #444; padding: 2px 0; padding-left: 14px;
+    position: relative; line-height: 1.4;
+  }
+  .dentro-bloco ul li::before { content: '•'; position: absolute; left: 0; font-size: 12px; }
+  .dentro-bloco.verde ul li::before { color: #2e7d32; }
+  .dentro-bloco.roxo ul li::before { color: #4527a0; }
+
+  /* QR inline nos blocos */
+  .bloco-qr {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px dashed rgba(0,0,0,0.15);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .bloco-qr-text { font-size: 9px; font-style: italic; color: #555; flex: 1; line-height: 1.35; }
+  .bloco-qr-box {
+    background: white; border-radius: 5px; padding: 5px;
+    border: 1px solid #e0e0e0; flex-shrink: 0;
+  }
+  .bloco-qr-box canvas,
+  .bloco-qr-box img { display: block; }
+
+  /* Autoexame mama */
+  .autoexame-bloco {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #f48fb1;
+  }
+  .autoexame-bloco-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: #880e4f;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .autoexame-bloco-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1.5px solid #f48fb1;
+    display: block;
+  }
+
+  /* === VERSO DO FOLDER === */
+  .folder-verso {
+    width: 900px;
+    margin: 30px auto 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  /* Verso col 1 — Direitos */
+  .verso-direitos {
+    background: linear-gradient(160deg, #fffde7, #fff8c4);
+    padding: 24px 22px; border-right: 1px solid #ffe082;
+  }
+  .verso-direitos .v-tag {
+    display: inline-block; background: #f9a825; color: white;
+    font-size: 9px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .verso-direitos h2 { font-size: 17px; font-weight: 900; color: #5d3a00; margin-bottom: 6px; line-height: 1.2; }
+  .verso-direitos .subtitulo { font-size: 11px; color: #795500; margin-bottom: 14px; line-height: 1.4; }
+  .dias-destaque {
+    background: #f9a825; border-radius: 14px; padding: 14px 16px;
+    text-align: center; margin-bottom: 12px;
+  }
+  .dias-destaque .numero { font-size: 42px; font-weight: 900; color: white; line-height: 1; }
+  .dias-destaque .texto { font-size: 13px; font-weight: 800; color: white; }
+  .dias-destaque .detalhe { font-size: 10px; color: rgba(255,255,255,0.85); margin-top: 4px; }
+  .passo { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .passo-num {
+    width: 20px; height: 20px; background: #f9a825; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 900; color: white; flex-shrink: 0;
+  }
+  .passo p { font-size: 11px; color: #5d3a00; line-height: 1.4; }
+  .passo p strong { font-weight: 800; }
+
+  /* Verso col 2 — Próstata */
+  .verso-prostata {
+    background: linear-gradient(160deg, #e3f2fd, #bbdefb);
+    padding: 24px 22px; border-right: 1px solid #90caf9;
+  }
+  .verso-prostata .v-tag {
+    display: inline-block; background: #1565c0; color: white;
+    font-size: 9px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 10px; border-radius: 8px; margin-bottom: 10px;
+  }
+  .verso-prostata h2 { font-size: 17px; font-weight: 900; color: #0d2e5e; margin-bottom: 6px; line-height: 1.2; }
+  .verso-prostata .subtitulo { font-size: 11px; color: #1a4a8a; margin-bottom: 12px; line-height: 1.4; }
+  .alert-box {
+    background: white; border-radius: 10px; padding: 10px 12px;
+    margin-bottom: 8px; border-left: 3px solid #1565c0;
+  }
+  .alert-box h4 { font-size: 11px; font-weight: 800; color: #0d47a1; margin-bottom: 4px; }
+  .alert-box p { font-size: 10.5px; color: #333; line-height: 1.4; }
+  .sintomas-titulo {
+    font-size: 10px; font-weight: 900; letter-spacing: 1px;
+    text-transform: uppercase; color: #0d47a1; margin: 8px 0 4px; display: block;
+  }
+  .sintomas-lista { list-style: none; }
+  .sintomas-lista li {
+    font-size: 10.5px; color: #1a3a6a; padding: 2px 0 2px 14px;
+    position: relative; line-height: 1.3;
+  }
+  .sintomas-lista li::before { content: '🔵'; position: absolute; left: -2px; font-size: 8px; top: 4px; }
+  .mensagem-homem {
+    background: #1565c0; border-radius: 10px; padding: 10px 14px;
+    text-align: center; margin-top: 10px;
+  }
+  .mensagem-homem p { font-size: 11px; color: white; font-weight: 700; line-height: 1.4; }
+  .prostata-qr {
+    margin-top: 10px; padding-top: 8px;
+    border-top: 1px dashed rgba(13,71,161,0.3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .prostata-qr-text { font-size: 9px; font-style: italic; color: #1a4a8a; flex: 1; line-height: 1.35; }
+  .prostata-qr-box {
+    background: white; border-radius: 5px; padding: 5px;
+    border: 1px solid #bbdefb; flex-shrink: 0;
+  }
+  .prostata-qr-box canvas,
+  .prostata-qr-box img { display: block; }
+
+  /* Verso col 3 — CTA */
+  .verso-cta {
+    background: linear-gradient(160deg, #1a6b3c 0%, #0d4a28 100%);
+    padding: 24px 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 380px;
+  }
+  .verso-cta h2 { color: #ffe066; font-size: 20px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; }
+  .verso-cta p.intro { color: rgba(255,255,255,0.85); font-size: 11px; line-height: 1.5; margin-bottom: 14px; }
+  .cta-item {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.1); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px;
+  }
+  .cta-item .icon { font-size: 22px; flex-shrink: 0; }
+  .cta-item p { font-size: 11px; color: white; line-height: 1.4; font-weight: 600; }
+  .cta-item p span { color: #ffe066; font-weight: 800; display: block; font-size: 12px; }
+  .lei-box {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px; padding: 8px 10px; text-align: center; margin-bottom: 8px;
+  }
+  .lei-box p { font-size: 8.5px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+  .lei-box strong { color: #ffe066; display: block; font-size: 10px; margin-bottom: 2px; }
+  .disclaimer-folder {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    border-left: 3px solid #ffe066; border-radius: 8px;
+    padding: 8px 10px; margin-bottom: 10px;
+  }
+  .disclaimer-folder p { font-size: 8px; color: rgba(255,255,255,0.75); line-height: 1.5; }
+  .disclaimer-folder strong { color: #ffe066; }
+  .qr-sus-final { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .qr-sus-wrap {
+    background: white; border-radius: 8px; padding: 6px;
+    width: 90px; height: 90px; display: flex; align-items: center; justify-content: center;
+  }
+  .qr-sus-wrap canvas,
+  .qr-sus-wrap img { display: block; }
+  .qr-sus-label { font-size: 9px; color: rgba(255,255,255,0.9); font-weight: 700; text-align: center; line-height: 1.3; }
+  .qr-sus-label span { color: #ffe066; display: block; font-size: 10px; font-weight: 800; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .folder, .folder-verso { box-shadow: none; }
+    h2.section-label { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="scale-wrapper" id="scaleWrapper">
+
+<h2 class="section-label">✂ — — — Frente do Folder — — — ✂</h2>
+
+<div class="folder">
+
+  <!-- COLUNA INTERNA -->
+  <div class="dentro">
+    <span class="dentro-tag">Prevenção</span>
+    <h2>💉 Vacinas &amp; 🛡️ HPV</h2>
+    <p class="subtitulo">Proteja-se com o que existe de melhor: prevenção gratuita pelo SUS.</p>
+
+    <div class="dentro-bloco verde">
+      <h3 class="verde">💉 Vacinas para Adultos</h3>
+      <ul>
+        <li>Fique atento às campanhas do Ministério da Saúde</li>
+        <li>Vacinas são gratuitas no SUS</li>
+        <li>Leve sempre sua carteirinha</li>
+        <li>Tétano, gripe, hepatite B e outras disponíveis</li>
+      </ul>
+      <div class="bloco-qr">
+        <span class="bloco-qr-text">Informe-se mais sobre vacinas e calendário de vacinação:</span>
+        <div class="bloco-qr-box" id="qr-f-vacina"></div>
+      </div>
+    </div>
+
+    <div class="dentro-bloco roxo">
+      <h3 class="roxo">🛡️ O que é HPV?</h3>
+      <ul>
+        <li>IST <strong>mais comum do mundo</strong> — afeta homens e mulheres</li>
+        <li><strong>Maioria não tem sintomas</strong> — só exame detecta</li>
+        <li>Pode causar verrugas genitais e cânceres</li>
+        <li>Vacina gratuita no SUS: <strong>dose única</strong> (9–14 anos)</li>
+        <li>HIV/transplantados/oncológicos: 3 doses gratuitas</li>
+        <li>Preservativo reduz, mas não elimina o risco</li>
+        <li>Diagnóstico: Papanicolau + teste DNA-HPV (SUS, 2024)</li>
+      </ul>
+      <div class="bloco-qr">
+        <span class="bloco-qr-text">Para mais informações acesse:</span>
+        <div class="bloco-qr-box" id="qr-f-hpv"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLUNA MEIO -->
+  <div class="meio">
+    <span class="meio-tag rosa">Outubro Rosa</span>
+    <h2>🎀 Cânceres Femininos</h2>
+    <p class="subtitulo">Descobertos cedo, têm <strong>altas chances de cura.</strong> Não espere ter sintomas.</p>
+
+    <div class="meio-bloco rosa">
+      <h3 class="rosa">🎀 Câncer de Mama</h3>
+      <ul>
+        <li>Mulheres de 40 a 69 anos: mamografia</li>
+        <li>Histórico familiar: exame antes dos 40</li>
+        <li>Autoexame mensal em casa</li>
+        <li>Nódulo, caroço ou secreção: procure o médico</li>
+        <li>Exame gratuito pelo SUS</li>
+      </ul>
+      <div class="bloco-qr">
+        <span class="bloco-qr-text">Para mais informações acesse:</span>
+        <div class="bloco-qr-box" id="qr-f-mama"></div>
+      </div>
+      <div class="autoexame-bloco">
+        <span class="autoexame-bloco-title">🎀 Veja como realizar seu autoexame:</span>
+        <img src="autoexame-mama.jpg" alt="Como realizar o autoexame da mama" class="autoexame-bloco-img">
+      </div>
+    </div>
+
+    <div class="meio-bloco lilas">
+      <h3 class="lilas">🔬 Câncer de Colo do Útero</h3>
+      <ul>
+        <li>Papanicolau para mulheres de 25 a 64 anos</li>
+        <li>A cada 3 anos após dois exames normais</li>
+        <li>Causado principalmente pelo HPV</li>
+        <li>Exame indolor, rápido e gratuito</li>
+        <li>Sangramento fora do período: consulte</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CAPA -->
+  <div class="capa">
+    <img src="logo-fazenda-vitoria.png" alt="Fazenda Vitória" class="capa-logo">
+    <span class="capa-badge">Lei nº 15.377 / 2026</span>
+    <div class="capa-title">
+      <span class="emoji-big">❤️</span>
+      <h1>Sua saúde<br>em <span>primeiro</span><br>lugar</h1>
+      <p>Informações sobre saúde preventiva para todos os trabalhadores desta empresa.</p>
+    </div>
+    <div class="capa-footer">
+      <strong>Seus direitos sempre garantidos.</strong>
+    </div>
+  </div>
+
+</div>
+
+<!-- VERSO -->
+<h2 class="section-label">✂ — — — Verso do Folder — — — ✂</h2>
+
+<div class="folder-verso">
+
+  <!-- Verso col 1 — DIREITOS -->
+  <div class="verso-direitos">
+    <span class="v-tag">Seus Direitos</span>
+    <h2>📋 Como usar seus dias de exame</h2>
+    <p class="subtitulo">A lei garante <strong>3 dias por ano</strong> sem desconto para cuidar da sua saúde.</p>
+
+    <div class="dias-destaque">
+      <div class="numero">3</div>
+      <div class="texto">DIAS POR ANO</div>
+      <div class="detalhe">Sem desconto · Com comprovante</div>
+    </div>
+
+    <div class="passo">
+      <div class="passo-num">1</div>
+      <p><strong>Agende seu exame</strong> na unidade de saúde mais próxima.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">2</div>
+      <p><strong>Avise o RH</strong> com antecedência sobre sua ausência.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">3</div>
+      <p><strong>Entregue o comprovante</strong> do exame ao RH após a consulta.</p>
+    </div>
+    <div class="passo">
+      <div class="passo-num">4</div>
+      <p>Pronto! Sua falta é <strong>justificada e sem desconto</strong> no salário.</p>
+    </div>
+  </div>
+
+  <!-- Verso col 2 — PRÓSTATA -->
+  <div class="verso-prostata">
+    <span class="v-tag">Novembro Azul</span>
+    <h2>🔵 Câncer de Próstata</h2>
+    <p class="subtitulo">O mais frequente entre homens (exceto pele). Detectado cedo, o tratamento é mais eficaz.</p>
+
+    <div class="alert-box">
+      <h4>👨 Quem deve ficar atento?</h4>
+      <p>Homens a partir dos <strong>55 anos.</strong> Com histórico familiar ou outros fatores de risco, a avaliação pode ser indicada a partir dos <strong>45 anos.</strong> Converse com seu médico.</p>
+    </div>
+
+    <div class="alert-box">
+      <h4>🔬 Quais exames fazer?</h4>
+      <p>Ao apresentar sintomas, procure o posto de saúde para avaliação médica. Exames: <strong>PSA</strong> (sangue) e <strong>toque retal.</strong></p>
+    </div>
+
+    <span class="sintomas-titulo">🔴 Sintomas — procure o médico:</span>
+    <ul class="sintomas-lista">
+      <li>Dificuldade ou demora para urinar</li>
+      <li>Jato de urina fraco</li>
+      <li>Necessidade frequente de urinar à noite</li>
+      <li>Sangue na urina</li>
+    </ul>
+
+    <div class="mensagem-homem">
+      <p>💪 Homem que se cuida<br>é homem forte!<br><strong>Não tenha vergonha, tenha saúde.</strong></p>
+    </div>
+
+    <div class="prostata-qr">
+      <span class="prostata-qr-text">Para mais informações acesse:</span>
+      <div class="prostata-qr-box" id="qr-f-prostata"></div>
+    </div>
+  </div>
+
+  <!-- Verso col 3 — CTA -->
+  <div class="verso-cta">
+    <div>
+      <h2>Cuide-se hoje.<br>Não espere amanhã.</h2>
+      <p class="intro">Exames preventivos salvam vidas. Você tem o direito e o apoio desta empresa para cuidar da sua saúde.</p>
+
+      <div class="cta-item">
+        <div class="icon">🏥</div>
+        <p><span>Onde fazer os exames?</span>No posto de saúde do seu município. Atendimento gratuito pelo SUS.</p>
+      </div>
+
+      <div class="cta-item">
+        <div class="icon">📞</div>
+        <p><span>Dúvidas?</span>Fale com o RH desta empresa. Estamos aqui para ajudar.</p>
+      </div>
+
+      <div class="cta-item">
+        <div class="icon">📋</div>
+        <p><span>Lembre-se:</span>3 dias de falta por ano, sem desconto, com comprovante de exame.</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="lei-box">
+        <strong>Base Legal</strong>
+        <p>Art. 169-A da CLT · Lei nº 15.377/2026 · DOU 06/04/2026</p>
+      </div>
+
+      <div class="disclaimer-folder">
+        <p><strong>⚠️ Atenção:</strong> Vacinas, exames e campanhas de saúde são atualizados periodicamente. Consulte sempre os canais oficiais do Ministério da Saúde (<strong>gov.br/saude</strong>) e o app <strong>Meu SUS Digital</strong> para informações atualizadas.</p>
+      </div>
+
+      <div class="qr-sus-final">
+        <div class="qr-sus-wrap" id="qr-f-sus"></div>
+        <div class="qr-sus-label"><span>📱 Meu SUS Digital</span>gov.br/saude</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- end scale-wrapper -->
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  new QRCode(document.getElementById("qr-f-vacina"), {
+    text: "https://www.gov.br/saude/pt-br/vacinacao",
+    width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-f-hpv"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hpv",
+    width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-f-mama"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/cancer-de-mama",
+    width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-f-prostata"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/cancer-de-prostata",
+    width: 70, height: 70, colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-f-sus"), {
+    text: "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital",
+    width: 78, height: 78, colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+
+  var scaling = false;
+  function autoScale() {
+    if (scaling) return;
+    scaling = true;
+    var wrapper = document.getElementById('scaleWrapper');
+    var available = window.innerWidth - 40;
+    var scale = Math.min(1, available / 900);
+    wrapper.style.transform = 'scale(' + scale + ')';
+    wrapper.style.transformOrigin = 'top left';
+    wrapper.style.marginBottom = '-' + Math.round(wrapper.offsetHeight * (1 - scale)) + 'px';
+    setTimeout(function() { scaling = false; }, 100);
+  }
+  window.addEventListener('load', autoScale);
+  window.addEventListener('resize', autoScale);
+</script>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campanha Saúde Preventiva — Mural</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', Arial, sans-serif;
+    background: #f0f0f0;
+    padding: 20px;
+  }
+
+  .page {
+    width: 842px;
+    background: white;
+    margin: 0 auto;
+    position: relative;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  /* LOGO */
+  .header-logo {
+    display: block;
+    margin: 0 auto 14px;
+    max-height: 70px;
+    max-width: 260px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a6b3c 0%, #2d9e5f 50%, #1a6b3c 100%);
+    padding: 28px 40px 28px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: 0; right: 0;
+    height: 40px;
+    background: white;
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.4);
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    color: white;
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .header h1 span { color: #ffe066; }
+  .header p {
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* DIREITO DESTAQUE */
+  .direito-box {
+    margin: 44px 36px 24px;
+    background: linear-gradient(135deg, #fffbe6, #fff3b0);
+    border: 3px solid #f0c040;
+    border-radius: 20px;
+    padding: 22px 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .direito-icon { font-size: 52px; flex-shrink: 0; }
+  .direito-text h2 { color: #7a4f00; font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+  .direito-text p { color: #5a3800; font-size: 14px; line-height: 1.5; }
+  .direito-text strong { color: #c47000; font-size: 17px; }
+
+  /* TEMAS GRID */
+  .temas-title {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #444;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0 36px 18px;
+  }
+  .temas-title span {
+    display: inline-block;
+    border-bottom: 3px solid #2d9e5f;
+    padding-bottom: 4px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 36px;
+  }
+
+  .card {
+    border-radius: 18px;
+    padding: 20px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: attr(data-emoji);
+    position: absolute;
+    right: -8px;
+    bottom: -10px;
+    font-size: 70px;
+    opacity: 0.12;
+    line-height: 1;
+  }
+  .card.vacina   { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border: 2px solid #81c784; }
+  .card.hpv      { background: linear-gradient(135deg, #e8eaf6, #c5cae9); border: 2px solid #7986cb; }
+  .card.mama     { background: linear-gradient(135deg, #fce4ec, #f8bbd0); border: 2px solid #f48fb1; }
+  .card.prostata { background: linear-gradient(135deg, #e3f2fd, #bbdefb); border: 2px solid #64b5f6; }
+
+  .card-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .vacina   .card-tag { background: #2e7d32; color: white; }
+  .hpv      .card-tag { background: #3949ab; color: white; }
+  .mama     .card-tag { background: #c2185b; color: white; }
+  .prostata .card-tag { background: #1565c0; color: white; }
+
+  .card h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+  .vacina   h3 { color: #1b5e20; }
+  .hpv      h3 { color: #1a237e; }
+  .mama     h3 { color: #880e4f; }
+  .prostata h3 { color: #0d47a1; }
+
+  .card p { font-size: 13px; line-height: 1.55; color: #333; }
+  .card ul { list-style: none; margin-top: 8px; }
+  .card ul li {
+    font-size: 13px;
+    color: #333;
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .card ul li::before { content: '✓'; position: absolute; left: 0; font-weight: 900; }
+  .vacina   ul li::before { color: #2e7d32; }
+  .hpv      ul li::before { color: #3949ab; }
+  .mama     ul li::before { color: #c2185b; }
+  .prostata ul li::before { color: #1565c0; }
+
+  .sintomas-label {
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #0d47a1;
+    margin: 10px 0 4px;
+    display: block;
+  }
+
+  /* QR inline nos cards */
+  .card-qr {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-qr-text {
+    font-size: 10.5px;
+    font-style: italic;
+    color: #555;
+    flex: 1;
+    line-height: 1.4;
+  }
+  .card-qr-box {
+    background: white;
+    border-radius: 7px;
+    padding: 6px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.12);
+  }
+  .card-qr-box canvas,
+  .card-qr-box img { display: block; }
+
+  /* FOOTER */
+  .footer {
+    margin: 22px 36px 0;
+    background: #1a6b3c;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .footer-left { color: white; font-size: 12px; font-weight: 700; flex: 1; }
+  .footer-left span { display: block; color: #ffe066; font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .footer-right { display: flex; gap: 14px; align-items: flex-start; }
+  .qr-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .qr-item .qr-box {
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+    width: 72px; height: 72px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .qr-item .qr-box canvas,
+  .qr-item .qr-box img { display: block; }
+  .qr-item .qr-label {
+    color: rgba(255,255,255,0.9);
+    font-size: 9px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    max-width: 72px;
+  }
+  .qr-item .qr-label span { color: #ffe066; display: block; font-size: 10px; font-weight: 800; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    margin: 16px 36px 0;
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: 4px solid #f9a825;
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .disclaimer .disc-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .disclaimer p { font-size: 10.5px; color: #444; line-height: 1.55; }
+  .disclaimer strong { color: #7a4f00; }
+
+  .bottom-strip {
+    background: #ffe066;
+    text-align: center;
+    padding: 10px;
+    margin-top: 16px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #7a4f00;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img src="logo-fazenda-vitoria.png" alt="Fazenda Vitória" class="header-logo">
+    <div class="header-badge">Lei nº 15.377/2026 · CLT Art. 169-A</div>
+    <h1>Cuide da sua <span>saúde!</span><br>Você tem direitos.</h1>
+    <p>Informações importantes sobre saúde preventiva para todos os trabalhadores</p>
+  </div>
+
+  <!-- DIREITO DESTAQUE -->
+  <div class="direito-box">
+    <div class="direito-icon">📅</div>
+    <div class="direito-text">
+      <h2>SEU NOVO DIREITO — FIQUE SABENDO!</h2>
+      <p>A partir de 2026, você tem direito a <strong>até 3 dias de falta por ano</strong>, sem desconto no salário, para realizar <strong>exames preventivos</strong> de HPV, câncer de mama, colo do útero e próstata.<br>
+      Basta apresentar o comprovante do exame ao RH. <strong>Seus direitos estão sempre garantidos!</strong></p>
+    </div>
+  </div>
+
+  <!-- TEMAS -->
+  <p class="temas-title"><span>O que você precisa saber</span></p>
+
+  <div class="grid">
+
+    <!-- VACINAS -->
+    <div class="card vacina" data-emoji="💉">
+      <span class="card-tag">Prevenção</span>
+      <h3>💉 Vacinas em Dia</h3>
+      <p>Vacinar-se protege você e sua família. Fique atento às campanhas do Ministério da Saúde.</p>
+      <ul>
+        <li>Procure o posto de saúde mais próximo</li>
+        <li>Vacinas são gratuitas pelo SUS</li>
+        <li>Leve a carteirinha de vacinação</li>
+        <li>Adultos também precisam se vacinar</li>
+        <li>Tétano, gripe, hepatite B e outras disponíveis</li>
+      </ul>
+      <div class="card-qr">
+        <p class="card-qr-text">Informe-se mais sobre vacinas e calendário de vacinação:</p>
+        <div class="card-qr-box" id="qr-vacina"></div>
+      </div>
+    </div>
+
+    <!-- HPV -->
+    <div class="card hpv" data-emoji="🛡️">
+      <span class="card-tag">HPV</span>
+      <h3>🛡️ Papilomavírus (HPV)</h3>
+      <p>É a infecção sexualmente transmissível <strong>mais comum do mundo</strong>. A maioria dos infectados <strong>não tem sintomas</strong>, por isso o exame é essencial.</p>
+      <ul>
+        <li>Afeta homens e mulheres de todas as idades</li>
+        <li>Pode causar verrugas genitais e cânceres</li>
+        <li>Vacina gratuita no SUS — dose única (9 a 14 anos)</li>
+        <li>Pessoas vivendo com HIV: 3 doses gratuitas</li>
+        <li>Preservativo reduz, mas não elimina o risco</li>
+        <li>Diagnóstico: Papanicolau + teste DNA-HPV (SUS)</li>
+      </ul>
+      <div class="card-qr">
+        <p class="card-qr-text">Para mais informações acesse:</p>
+        <div class="card-qr-box" id="qr-hpv"></div>
+      </div>
+    </div>
+
+    <!-- CÂNCERES FEMININOS -->
+    <div class="card mama" data-emoji="🎀">
+      <span class="card-tag">Outubro Rosa</span>
+      <h3>🎀 Cânceres Femininos</h3>
+      <p>Câncer de mama e de colo do útero têm <strong>cura quando descobertos cedo.</strong> Não espere ter sintomas.</p>
+      <ul>
+        <li>Mamografia: mulheres de 40 a 69 anos</li>
+        <li>Histórico familiar: exame antes dos 40 anos</li>
+        <li>Papanicolau: mulheres de 25 a 64 anos</li>
+        <li>Autoexame mensal: nódulo, caroço ou secreção — consulte o médico</li>
+        <li>Exames gratuitos pelo SUS</li>
+        <li>Use seus 3 dias de ausência garantidos</li>
+      </ul>
+      <div class="card-qr">
+        <p class="card-qr-text">Para mais informações acesse:</p>
+        <div class="card-qr-box" id="qr-mama"></div>
+      </div>
+    </div>
+
+    <!-- PRÓSTATA -->
+    <div class="card prostata" data-emoji="🔵">
+      <span class="card-tag">Novembro Azul</span>
+      <h3>🔵 Câncer de Próstata</h3>
+      <p>O mais frequente entre homens (exceto pele). Descoberto cedo, o tratamento é mais eficaz.</p>
+      <ul>
+        <li>Risco aumenta após os <strong>55 anos</strong></li>
+        <li>Histórico familiar ou outros fatores de risco: a partir dos 45 anos</li>
+        <li>Sobrepeso e sedentarismo também aumentam o risco</li>
+        <li>Exame de PSA e toque retal disponíveis pelo SUS</li>
+      </ul>
+      <span class="sintomas-label">🔴 Sintomas — procure o médico:</span>
+      <ul>
+        <li>Dificuldade ou demora para urinar</li>
+        <li>Jato de urina fraco</li>
+        <li>Necessidade frequente de urinar à noite</li>
+        <li>Sangue na urina</li>
+      </ul>
+      <div class="card-qr">
+        <p class="card-qr-text">Para mais informações acesse:</p>
+        <div class="card-qr-box" id="qr-prostata"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      📋 Para usar seus dias de ausência:<br>
+      <span>Avise o RH com antecedência e entregue o comprovante do exame.</span>
+    </div>
+    <div class="footer-right">
+      <div class="qr-item">
+        <div class="qr-box" id="qr-sus"></div>
+        <div class="qr-label"><span>📱 Meu SUS</span>Digital</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="disc-icon">⚠️</div>
+    <p><strong>Atenção:</strong> As informações sobre vacinas, calendário vacinal, exames preventivos e campanhas de saúde são periodicamente revisadas e atualizadas pelo Ministério da Saúde. Consulte sempre os canais oficiais em <strong>gov.br/saude</strong> e o aplicativo <strong>Meu SUS Digital</strong> para verificar atualizações sobre vacinas disponíveis, exames recomendados e campanhas vigentes.</p>
+  </div>
+
+  <div class="bottom-strip">
+    ❤️ &nbsp; Esta empresa se preocupa com a sua saúde &nbsp; · &nbsp; Lei nº 15.377/2026 &nbsp; · &nbsp; Seus direitos sempre garantidos &nbsp; ❤️
+  </div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  new QRCode(document.getElementById("qr-vacina"), {
+    text: "https://www.gov.br/saude/pt-br/vacinacao",
+    width: 90, height: 90,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-hpv"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/h/hpv",
+    width: 90, height: 90,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-mama"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/cancer-de-mama",
+    width: 90, height: 90,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-prostata"), {
+    text: "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/cancer-de-prostata",
+    width: 90, height: 90,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+  new QRCode(document.getElementById("qr-sus"), {
+    text: "https://www.gov.br/saude/pt-br/composicao/seidigi/meususdigital",
+    width: 90, height: 90,
+    colorDark: "#000000", colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.L
+  });
+</script>
+</body>
+</html>
